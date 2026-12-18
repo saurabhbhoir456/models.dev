@@ -1,0 +1,20 @@
+# https://api.cheaperinference.com/public/models (2026-12-17). Standard chat quote in USD per million tokens.
+# Catalog window 1,000,000, maximum output 1,000,000. Keep the lab output cap of 131,072.
+# Chat reasoning follows providers/zhipuai/models/glm-5.3.toml (reasoning_effort = low|high|max).
+schema = 2
+base_model = "zhipuai/glm-5.3"
+
+[capabilities]
+reasoning = { supported = true, default = { type = "effort", value = "max" }, effort = ["low", "high", "max"] }
+structured_output = true
+cache = { implicit = true, explicit = true }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.22176
+cache = { read = 0.041184, write = 0.2299968 }
+
+[cost.text.output]
+price = 0.69696

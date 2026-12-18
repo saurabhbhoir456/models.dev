@@ -26,6 +26,7 @@ import { aimlapi } from "./providers/aimlapi.js";
 import { ambient } from "./providers/ambient.js";
 import { amazonBedrock } from "./providers/amazon-bedrock.js";
 import { cerebras } from "./providers/cerebras.js";
+import { cheaperinference } from "./providers/cheaperinference.js";
 import { anthropic } from "./providers/anthropic.js";
 import { azure } from "./providers/azure.js";
 import { baseten } from "./providers/baseten.js";
@@ -227,6 +228,7 @@ export const providers: {
   "amazon-bedrock": SyncProvider<any>;
   azure: SyncProvider<any>;
   cerebras: SyncProvider<any>;
+  cheaperinference: SyncProvider<any>;
   anthropic: SyncProvider<any>;
   baseten: SyncProvider<any>;
   chutes: SyncProvider<any>;
@@ -293,6 +295,7 @@ export const providers: {
   "amazon-bedrock": amazonBedrock,
   azure,
   cerebras,
+  cheaperinference,
   anthropic,
   baseten,
   chutes,
@@ -356,6 +359,7 @@ export const providers: {
 export const groups = {
   aggregators: [
     "aimlapi",
+    "cheaperinference",
     "concentrate",
     "crossmodel",
     "edenai",
